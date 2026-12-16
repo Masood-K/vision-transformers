@@ -2,18 +2,20 @@
 
 Five PyTorch notebooks exploring attention for **image classification**, **object detection**, and **video classification**. Each model has its own folder, notebook, and run notes.
 
-| Model | What it does | What was verified |
+## Models, initialization, and evidence
+
+| Model | Initialization | Result or verification |
 | --- | --- | --- |
-| [ViT](vision-transformer/README.md) | Classifies MNIST digits using image patches and global attention. | One CPU optimizer step and inference on synthetic images. |
-| [DeiT](deit/README.md) | Trains a small image Transformer with a teacher model. | Offline CPU teacher training, student distillation, and evaluation. |
-| [Swin Transformer](swin/README.md) | Classifies MNIST using shifted attention windows and patch merging. | Offline CPU window and shape checks plus two optimizer steps. |
-| [DETR](detr/README.md) | Predicts boxes and labels with a ResNet backbone and Transformer queries. | CPU inference with synthetic input and the official pretrained checkpoint, plus box and score checks. No COCO accuracy benchmark. |
-| [TimeSformer](timesformer/README.md) | Classifies frame sequences with separate temporal and spatial attention. | CPU training and inference on a tiny synthetic frame-folder dataset; local ViT weight transfer. |
+| [ViT](vision-transformer/README.md) | Trained from fresh weights on MNIST. | **98.16% after epoch 10** in the [saved notebook log](vision-transformer/Coding_ViT_architecture_using_pytorch_MNIST.ipynb). The run evaluated the official test split each epoch, so this is not an independent final benchmark. Also passed a new CPU one-step check. |
+| [DeiT](deit/README.md) | Fresh transformer student distilled from a CNN teacher trained in the notebook. | Corrected notebook passed the offline CPU teacher/student check. No full MNIST result for the corrected notebook. |
+| [Swin Transformer](swin/README.md) | Trains from fresh weights. | Corrected notebook passed CPU checks for windows, masks, and training. A previous version reported 95.6% on MNIST with a different evaluation setup; it is not a result for the corrected notebook. |
+| [DETR](detr/README.md) | Uses the official pretrained checkpoint for object detection. The offline wiring check uses random weights. | Verified checkpoint loading and inference on synthetic input. No real-image figure or COCO benchmark is claimed here. The README shows how to run inference on your own image. |
+| [TimeSformer](timesformer/README.md) | Fresh weights by default, with optional ViT initialization for spatial layers only. | Verified CPU training and inference on four synthetic clips. No real-video dataset or held-out accuracy is available. |
 
 ## Run the notebooks
 
 Start with the model's README. Where a notebook provides a smoke mode, use it for a quick offline check. The normal image-classification runs use MNIST, the pretrained DETR example needs its official checkpoint and a local image, and real video training needs your own frame folders.
 
-The short checks above confirm that the tested code paths run. They are not benchmarks, full training runs, or GPU validation. The original ViT run is kept in its notebook and labeled in its README. No datasets or checkpoints are bundled.
+The short checks confirm that the tested code paths run; they are not benchmarks, full training runs, or GPU validation. Historical numbers are listed separately from evidence for the current notebook versions. No datasets or checkpoints are bundled.
 
 [Computer Vision: CNNs to Transformers](https://github.com/Masood-K/computer-vision-projects) · [GitHub profile](https://github.com/Masood-K)
